@@ -66,7 +66,8 @@ llll
 ];
 
 options = {
-  theme: "crt",
+  // The crt theme needs WebGL; fall back to the canvas renderer without it.
+  theme: typeof PIXI !== "undefined" && PIXI.utils.isWebGLSupported() ? "crt" : "dark",
   isPlayingBgm: true,
   isReplayEnabled: true,
   seed: 127,
